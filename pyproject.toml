@@ -1,0 +1,140 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lupaxa-shamir-secret-sharing"
+dynamic = ["version"]
+description = "Split a secret into shares and reconstruct it when a threshold of shares is combined."
+readme = "README.md"
+license = { file = "LICENCE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "The Lupaxa Project" },
+]
+keywords = [
+  "shamir",
+  "secret-sharing",
+  "cryptography",
+  "cli",
+  "security",
+]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Security",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Utilities",
+]
+[project.urls]
+Homepage = "https://github.com/lupaxa-security-toolbox/shamir-secret-sharing"
+Repository = "https://github.com/lupaxa-security-toolbox/shamir-secret-sharing"
+Issues = "https://github.com/lupaxa-security-toolbox/shamir-secret-sharing/issues"
+
+[project.scripts]
+shamir-secret-sharing = "lupaxa.shamir_secret_sharing.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "bump-my-version>=1.2.0",
+  "mypy>=1.12.0",
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6.0",
+]
+test = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+
+[tool.hatch.version]
+path = "src/lupaxa/shamir_secret_sharing/version.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/**",
+  "README.md",
+  "LICENCE",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lupaxa"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "B",
+  "S",
+  "UP",
+  "SIM",
+  "C4",
+  "ISC",
+  "D",
+  "ANN",
+  "PT",
+]
+ignore = [
+  "D100",
+  "D104",
+  "D107",
+  "D200",
+  "D201",
+  "D202",
+  "D203",
+  "D204",
+  "D205",
+  "D206",
+  "D207",
+  "D208",
+  "D209",
+  "D210",
+  "D211",
+  "D212",
+  "D213",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "ANN001", "ANN201", "D101", "D102", "D103", "D105"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.basedpyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+follow_imports = "normal"
+ignore_missing_imports = true
+packages = ["lupaxa.shamir_secret_sharing"]
+mypy_path = "src"
+explicit_package_bases = true
+namespace_packages = true
+
+[tool.pytest.ini_options]
+addopts = "-ra --disable-warnings"
+testpaths = ["tests"]
+pythonpath = ["src"]
